@@ -1,0 +1,115 @@
+.financial-dashboard {
+  padding: 20px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.financial-dashboard h2 {
+  color: #333;
+  margin-top: 0;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 10px;
+}
+
+.financial-dashboard.error {
+  background-color: #f8d7da;
+  border: 1px solid #f5c6cb;
+  color: #721c24;
+}
+
+.summary-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 15px;
+  margin: 20px 0;
+}
+
+.card {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  text-align: center;
+}
+
+.card h3 {
+  margin: 0 0 10px 0;
+  font-size: 14px;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+.card .value {
+  margin: 0;
+  font-size: 24px;
+  font-weight: bold;
+}
+
+.card .percentage {
+  margin: 5px 0 0 0;
+  font-size: 12px;
+  opacity: 0.8;
+}
+
+.card.positive {
+  background: linear-gradient(135deg, #11998e 0%, #38ef7d 100%);
+}
+
+.card.negative {
+  background: linear-gradient(135deg, #eb3349 0%, #f45c43 100%);
+}
+
+.watches-breakdown {
+  margin-top: 30px;
+}
+
+.watches-breakdown h3 {
+  color: #333;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 10px;
+}
+
+.watches-table {
+  overflow-x: auto;
+  margin-top: 15px;
+}
+
+.watches-table table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+}
+
+.watches-table thead {
+  background-color: #f5f5f5;
+}
+
+.watches-table th {
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #333;
+  border-bottom: 2px solid #ddd;
+}
+
+.watches-table td {
+  padding: 12px;
+  border-bottom: 1px solid #eee;
+  color: #555;
+}
+
+.watches-table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.watches-table .positive {
+  color: #28a745;
+  font-weight: 600;
+}
+
+.watches-table .negative {
+  color: #dc3545;
+  font-weight: 600;
+}

@@ -1,70 +1,67 @@
 version: '3.8'
 
 services:
-  db:
-    image: mysql:8.0
-    container_name: watches_db
+  postgres:
+    image: postgres:15-alpine
+    container_name: watch-collection-db
     environment:
-      MYSQL_ROOT_PASSWORD: ${DB_PASSWORD:-password}
-      MYSQL_DATABASE: ${DB_NAME:-watches_db}
-      MYSQL_USER: ${DB_USER:-root}
-      MYSQL_PASSWORD: ${DB_PASSWORD:-password}
+      POSTGRES_USER: ${DB_USER:-postgres}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:-postgres}
+      POSTGRES_DB: ${DB_NAME:-watch_collection}
     ports:
-      - "3306:3306"
+      - "5432:5432"
     volumes:
+      - postgres_data:/var/lib/postgresql/data
       - ./backend/src/database/init.sql:/docker-entrypoint-initdb.d/init.sql
-      - db_data:/var/lib/mysql
     networks:
-      - watches_network
+      - watch-network
     healthcheck:
-      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
-      timeout: 20s
-      retries: 10
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
   backend:
     build:
       context: ./backend
       dockerfile: Dockerfile
-    container_name: watches_backend
+    container_name: watch-collection-backend
     environment:
-      PORT: 5000
-      DB_HOST: db
-      DB_USER: ${DB_USER:-root}
-      DB_PASSWORD: ${DB_PASSWORD:-password}
-      DB_NAME: ${DB_NAME:-watches_db}
-      JWT_SECRET: ${JWT_SECRET:-your_jwt_secret_key_here}
-      NODE_ENV: ${NODE_ENV:-development}
+      NODE_ENV: production
+      PORT: 3001
+      DB_HOST: postgres
+      DB_PORT: 5432
+      DB_USER: ${DB_USER:-postgres}
+      DB_PASSWORD: ${DB_PASSWORD:-postgres}
+      DB_NAME: ${DB_NAME:-watch_collection}
+      JWT_SECRET: ${JWT_SECRET:-your-secret-key-change-in-production}
     ports:
-      - "5000:5000"
+      - "3001:3001"
     depends_on:
-      db:
+      postgres:
         condition: service_healthy
     networks:
-      - watches_network
-    volumes:
-      - ./backend/src:/app/src
-    command: npm run dev
+      - watch-network
+    restart: unless-stopped
 
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    container_name: watches_frontend
+    container_name: watch-collection-frontend
     environment:
-      REACT_APP_API_URL: http://localhost:5000
+      REACT_APP_API_URL: http://localhost:3001
     ports:
       - "3000:3000"
     depends_on:
       - backend
     networks:
-      - watches_network
-    volumes:
-      - ./frontend/src:/app/src
-    command: npm start
+      - watch-network
+    restart: unless-stopped
 
 volumes:
-  db_data:
+  postgres_data:
 
 networks:
-  watches_network:
+  watch-network:
     driver: bridge
