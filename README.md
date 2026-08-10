@@ -1,55 +1,29 @@
-# Watch Collection Management System
+# Watch Collection Manager
 
-A full-stack application for managing a personal watch collection.
+A personal watch collection management system built with Node.js, Express, React, and MySQL. Track and manage your personal watch collection with detailed information about each timepiece.
 
 ## Features
 
-- User authentication (register/login)
-- Add, edit, and delete watches from your collection
-- Track watch details: brand, model, movement, case material, dial color, etc.
-- Monitor purchase price and current value
-- View collection statistics
-- Responsive design for desktop and mobile
+- **User Authentication**: Secure registration and login with JWT tokens
+- **Watch Inventory Management**: Add, edit, view, and delete watches from your collection
+- **Advanced Filtering**: Search watches by brand, model, and year
+- **Pagination**: Browse your collection with paginated results
+- **Detailed Watch Information**: Track brand, model, year, reference, movement, case material, dial color, acquisition date, purchase price, and notes
+- **Responsive Design**: Works seamlessly on desktop and mobile devices
+- **Docker Support**: Easy deployment with Docker and Docker Compose
 
 ## Tech Stack
 
 ### Backend
-- Node.js 18+
-- Express.js
-- PostgreSQL 15
-- JWT authentication
-- bcryptjs for password hashing
+- **Node.js 18+** with Express.js
+- **MySQL 8.0** for data persistence
+- **JWT** for authentication
+- **bcryptjs** for password hashing
 
 ### Frontend
-- React 18
-- React Router v6
-- Axios for API calls
-- CSS3 with responsive design
-
-## Quick Start with Docker
-
-### Prerequisites
-- Docker and Docker Compose installed
-
-### Running the Application
-
-1. Clone the repository
-2. Copy `.env.example` to `.env` and adjust variables if needed
-3. Run the application:
-
-```bash
-docker compose up
-```
-
-The application will be available at:
-- Frontend: http://localhost:3000
-- Backend API: http://localhost:3001
-- Database: localhost:5432
-
-### Default Credentials (Development)
-- Database User: `watchuser`
-- Database Password: `watchpass123`
-- Database Name: `watchcollection`
+- **React 18** with React Router
+- **CSS3** for styling
+- **Fetch API** for HTTP requests
 
 ## Project Structure
 
@@ -57,71 +31,136 @@ The application will be available at:
 .
 ├── backend/
 │   ├── src/
-│   │   ├── index.js
 │   │   ├── database/
+│   │   │   ├── db.js
 │   │   │   └── init.sql
 │   │   ├── middleware/
 │   │   │   ├── auth.js
 │   │   │   ├── errorHandler.js
 │   │   │   └── requestLogger.js
-│   │   └── routes/
-│   │       ├── users.js
-│   │       └── watches.js
-│   ├── package.json
+│   │   ├── routes/
+│   │   │   ├── users.js
+│   │   │   └── watches.js
+│   │   └── index.js
 │   ├── Dockerfile
+│   ├── package.json
 │   └── .env.example
 ├── frontend/
 │   ├── src/
-│   │   ├── index.js
-│   │   ├── App.js
+│   │   ├── components/
+│   │   │   ├── Navigation.js
+│   │   │   ├── WatchForm.js
+│   │   │   ├── WatchList.js
+│   │   │   └── WatchDetail.js
 │   │   ├── pages/
 │   │   │   ├── Login.js
 │   │   │   ├── Register.js
 │   │   │   └── Dashboard.js
-│   │   └── components/
-│   │       ├── Navigation.js
-│   │       ├── WatchList.js
-│   │       └── WatchForm.js
-│   ├── package.json
+│   │   ├── App.js
+│   │   └── index.js
 │   ├── Dockerfile
+│   ├── package.json
 │   └── public/
-│       └── index.html
 ├── docker-compose.yml
+├── .env.example
 └── README.md
 ```
 
-## API Endpoints
+## Getting Started
 
-### Authentication
-- `POST /api/users/register` - Register new user
-- `POST /api/users/login` - Login user
+### Prerequisites
+- Docker and Docker Compose
+- Or: Node.js 18+, npm, and MySQL 8.0
 
-### Watches (Requires Authentication)
-- `GET /api/watches` - Get all watches for authenticated user
-- `GET /api/watches/:id` - Get single watch
-- `POST /api/watches` - Create new watch
-- `PUT /api/watches/:id` - Update watch
-- `DELETE /api/watches/:id` - Delete watch
+### Quick Start with Docker
 
-## Development
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd watch-collection-manager
+```
 
-### Backend Development
+2. Create environment file:
+```bash
+cp .env.example .env
+```
+
+3. Start the application:
+```bash
+docker compose up
+```
+
+4. Access the application:
+- Frontend: http://localhost:3000
+- Backend API: http://localhost:5000
+- Database: localhost:3306
+
+### Manual Setup
+
+1. **Backend Setup**:
 ```bash
 cd backend
 npm install
+cp .env.example .env
+# Update .env with your database credentials
 npm run dev
 ```
 
-### Frontend Development
+2. **Frontend Setup**:
 ```bash
 cd frontend
 npm install
 npm start
 ```
 
+3. **Database Setup**:
+```bash
+mysql -u root -p < backend/src/database/init.sql
+```
+
+## API Endpoints
+
+### Authentication
+- `POST /api/users/register` - Register a new user
+- `POST /api/users/login` - Login user
+- `GET /api/users/profile` - Get current user profile (requires auth)
+
+### Watches
+- `GET /api/watches` - List all watches with pagination and filters (requires auth)
+- `GET /api/watches/:id` - Get watch details (requires auth)
+- `POST /api/watches` - Create a new watch (requires auth)
+- `PUT /api/watches/:id` - Update a watch (requires auth)
+- `DELETE /api/watches/:id` - Delete a watch (requires auth)
+
 ## Environment Variables
 
-See `.env.example` for all available configuration options.
+```
+# Database
+DB_HOST=db
+DB_USER=root
+DB_PASSWORD=password
+DB_NAME=watches_db
+
+# JWT
+JWT_SECRET=your_jwt_secret_key_here
+
+# Server
+PORT=5000
+NODE_ENV=development
+```
+
+## Development
+
+### Running Tests
+```bash
+cd backend
+npm test
+```
+
+### Building for Production
+```bash
+docker compose -f docker-compose.yml build
+```
 
 ## License
 

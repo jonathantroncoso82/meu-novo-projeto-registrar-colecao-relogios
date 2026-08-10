@@ -1,17 +1,14 @@
-.navbar {
-  background-color: #333;
+.navigation {
+  background: #333;
   color: white;
-  padding: 15px 0;
+  padding: 16px 0;
   box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-  position: sticky;
-  top: 0;
-  z-index: 100;
 }
 
 .nav-container {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
-  padding: 0 20px;
+  padding: 0 24px;
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -26,7 +23,7 @@
 .nav-user {
   display: flex;
   align-items: center;
-  gap: 20px;
+  gap: 16px;
 }
 
 .user-name {
@@ -35,11 +32,31 @@
 }
 
 .btn-logout {
-  background-color: #667eea;
   padding: 8px 16px;
+  background: #dc3545;
+  color: white;
+  border: none;
+  border-radius: 4px;
   font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s;
 }
 
 .btn-logout:hover {
-  background-color: #5568d3;
+  background: #c82333;
+}
+
+@media (max-width: 768px) {
+  .nav-container {
+    padding: 0 16px;
+  }
+
+  .nav-brand h2 {
+    font-size: 18px;
+  }
+
+  .user-name {
+    display: none;
+  }
 }

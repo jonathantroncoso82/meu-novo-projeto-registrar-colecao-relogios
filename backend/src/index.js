@@ -1,57 +1,41 @@
-import express from 'express';
-import cors from 'cors';
-import dotenv from 'dotenv';
-import { Pool } from 'pg';
-import watchRoutes from './routes/watches.js';
-import userRoutes from './routes/users.js';
-import { errorHandler } from './middleware/errorHandler.js';
-import { requestLogger } from './middleware/requestLogger.js';
+const express = require('express');
+const cors = require('cors');
+const dotenv = require('dotenv');
+const requestLogger = require('./middleware/requestLogger');
+const errorHandler = require('./middleware/errorHandler');
+const usersRouter = require('./routes/users');
+const watchesRouter = require('./routes/watches');
 
 dotenv.config();
 
 const app = express();
-const port = process.env.API_PORT || 3001;
-
-// Database connection pool
-export const pool = new Pool({
-  user: process.env.DB_USER,
-  password: process.env.DB_PASSWORD,
-  host: process.env.DB_HOST,
-  port: process.env.DB_PORT,
-  database: process.env.DB_NAME,
-});
+const PORT = process.env.PORT || 5000;
 
 // Middleware
 app.use(cors());
 app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
 app.use(requestLogger);
+
+// Routes
+app.use('/api/users', usersRouter);
+app.use('/api/watches', watchesRouter);
 
 // Health check
 app.get('/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
-// Routes
-app.use('/api/users', userRoutes);
-app.use('/api/watches', watchRoutes);
-
-// Error handling
-app.use(errorHandler);
-
 // 404 handler
 app.use((req, res) => {
   res.status(404).json({ error: 'Route not found' });
 });
 
-// Start server
-app.listen(port, () => {
-  console.log(`Watch Collection API running on port ${port}`);
-  console.log(`Environment: ${process.env.NODE_ENV || 'development'}`);
+// Error handler
+app.use(errorHandler);
+
+app.listen(PORT, () => {
+  console.log(`Server running on port ${PORT}`);
 });
 
-// Graceful shutdown
-process.on('SIGTERM', async () => {
-  console.log('SIGTERM received, closing connections...');
-  await pool.end();
-  process.exit(0);
-});
+module.exports = app;
